@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  File: index.html
+  Purpose: Main HTML structure for a beginner web development learning project
+  Author: Mofetoluwa Balogun
+  Date: 2025
+  License: MIT
+  
+  This file demonstrates semantic HTML5 structure, accessibility principles,
+  and proper document organization for teaching web development fundamentals.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Learning Website - HTML, CSS & JavaScript</title>
+  <meta name="description" content="A beginner-friendly website built with HTML, CSS, and JavaScript to demonstrate web development fundamentals">
+  
+  <!-- Link to our external CSS file - keeps HTML clean and organized -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- 
+    HEADER SECTION
+    The header contains our site navigation and branding.
+    Using semantic <header> tag helps screen readers and SEO.
+    The nav element clearly identifies navigation links.
+  -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">My Learning Website</h1>
+      
+      <!-- Navigation using semantic nav element -->
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#todo" class="nav-link">To-Do</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 
+    MAIN CONTENT AREA
+    Using the main element helps accessibility tools identify the primary content.
+    This wraps all our main sections but excludes header and footer.
+  -->
+  <main>
+    <!-- 
+      HERO SECTION
+      This is the first thing visitors see - introduces our site.
+      Using section with an ID allows navigation links to scroll here.
+    -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h2 class="hero-title">Welcome to Web Development!</h2>
+            <p class="hero-description">
+              This website demonstrates HTML5 semantic structure, modern CSS layouts, 
+              and JavaScript ES6+ features. Perfect for learning web development fundamentals!
+            </p>
+          </div>
+          
+          <!-- 
+            Image with proper alt text for accessibility.
+            The alt attribute describes the image for screen readers.
+          -->
+          <div class="hero-image">
+            <img src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Students learning web development with laptops and notebooks" class="hero-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+      FEATURES SECTION
+      Demonstrates CSS Grid/Flexbox layouts and card components.
+      Each article represents a distinct piece of content.
+    -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <h2 class="section-title">What You'll Learn</h2>
+        
+        <div class="features-grid">
+          <!-- Feature Card 1 -->
+          <article class="feature-card">
+            <h3 class="feature-title">HTML5 Semantic Structure</h3>
+            <p class="feature-description">
+              Learn to use proper HTML5 semantic elements like header, nav, main, 
+              section, and article for better accessibility and SEO.
+            </p>
+          </article>
+
+          <!-- Feature Card 2 -->
+          <article class="feature-card">
+            <h3 class="feature-title">Modern CSS Layouts</h3>
+            <p class="feature-description">
+              Master CSS Grid, Flexbox, and responsive design principles. 
+              Create beautiful, mobile-first layouts that work on all devices.
+            </p>
+          </article>
+
+          <!-- Feature Card 3 -->
+          <article class="feature-card">
+            <h3 class="feature-title">JavaScript ES6+ Features</h3>
+            <p class="feature-description">
+              Explore modern JavaScript with const/let, arrow functions, 
+              template literals, and DOM manipulation techniques.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+      TO-DO WIDGET SECTION
+      Interactive section demonstrating JavaScript DOM manipulation,
+      event handling, and localStorage for data persistence.
+    -->
+    <section id="todo" class="todo-section">
+      <div class="container">
+        <h2 class="section-title">Interactive To-Do List</h2>
+        <p class="todo-intro">Try adding some tasks below. They'll be saved in your browser!</p>
+        
+        <!-- 
+          Form for adding new tasks
+          Using a form element provides better accessibility and keyboard support.
+          Labels are properly associated with inputs using the 'for' attribute.
+        -->
+        <form class="todo-form" id="todoForm">
+          <div class="form-group">
+            <label for="taskInput" class="form-label">New Task:</label>
+            <div class="input-group">
+              <input 
+                type="text" 
+                id="taskInput" 
+                class="task-input" 
+                placeholder="Enter a task..."
+                aria-describedby="taskInputHelp"
+                required
+              >
+              <button type="submit" class="add-btn" aria-label="Add new task">
+                Add Task
+              </button>
+            </div>
+            <small id="taskInputHelp" class="form-help">Press Enter or click Add Task to save</small>
+          </div>
+        </form>
+
+        <!-- 
+          Task list container
+          This will be populated by JavaScript. Using ul for semantic list structure.
+          Empty state message shows when no tasks exist.
+        -->
+        <div class="tasks-container">
+          <ul id="taskList" class="task-list" aria-label="Your tasks">
+            <!-- Tasks will be dynamically inserted here by JavaScript -->
+          </ul>
+          <p id="emptyMessage" class="empty-message">
+            No tasks yet. Add one above to get started!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 
+    FOOTER SECTION
+    Contains site-wide footer information, copyright, and accessibility notes.
+    Using semantic footer element for document structure.
+  -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Teacher Example - Learning Web Development</p>
+      <p class="footer-note">
+        This site follows accessibility best practices with proper semantic HTML, 
+        keyboard navigation, and screen reader support.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 
+    JavaScript file loaded at the end for better performance.
+    The DOM will be fully loaded when our script runs.
+  -->
+  <script src="js/script.js"></script>
+</body>
+</html>
